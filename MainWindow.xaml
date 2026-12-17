@@ -48,9 +48,9 @@
 
             <Button Content="Gather wood" Command="{Binding GatherWoodCommand}" />
             <Button Content="Mix paint" Command="{Binding MixPaintCommand}"  />
-            <Button Content="Build toy car" Margin="0,12,0,4" />
-            <Button Content="Build doll" />
-            <Button Content="Build robot" />
+            <Button Content="Build toy car" Margin="0,12,0,4" Command="{Binding BuildCarCommand}" />
+            <Button Content="Build doll" Command="{Binding BuildDollCommand}" />
+            <Button Content="Build robot" Command="{Binding BuildRobotCommand}" />
             <Button Content="Load sleigh" Margin="0,12,0,4" Background="#2E7D32" />
             <Button Content="New game" Background="#555555" />
         </StackPanel>
