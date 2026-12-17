@@ -51,8 +51,8 @@
             <Button Content="Build toy car" Margin="0,12,0,4" Command="{Binding BuildCarCommand}" />
             <Button Content="Build doll" Command="{Binding BuildDollCommand}" />
             <Button Content="Build robot" Command="{Binding BuildRobotCommand}" />
-            <Button Content="Load sleigh" Margin="0,12,0,4" Background="#2E7D32" />
-            <Button Content="New game" Background="#555555" />
+            <Button Content="Load sleigh" Margin="0,12,0,4" Background="#2E7D32" Command="{Binding LoadSleighCommand}" />
+            <Button Content="New game" Background="#555555" Command="{Binding NewGameCommand}" />
         </StackPanel>
 
         <!-- Orders and recipes -->

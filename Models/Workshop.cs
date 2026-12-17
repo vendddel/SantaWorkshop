@@ -1,5 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Windows.Controls;
+using System.Windows.Documents;
+using System.Windows.Interop;
 
 namespace SantaWorkshop.Models
 {
@@ -52,13 +55,7 @@ namespace SantaWorkshop.Models
             _random = new Random();
             _workbench = new List<ToyType>();
             _orders = new List<Order>();
-            Wood = 0;
-            Paint = 0;
-            HoursLeft = 20;
-            Score = 0;
-            AddRandomOrder();
-            AddRandomOrder();
-            AddRandomOrder();
+            Reset();
         }
 
         public bool GatherWood()
@@ -169,6 +166,53 @@ namespace SantaWorkshop.Models
             _workbench.Add(toy);
             HoursLeft -= 1;
             return true;
+        }
+
+        
+
+        public int LoadSleigh()
+        {
+            if (_hoursLeft == 0)
+            {
+                return 0;
+            }
+            else
+            {
+                int totalReward = 0;
+                List<Order> delivered = new List<Order>();
+                foreach (Order order in _orders)
+                {
+                    if (_workbench.Contains(order.Toy))
+                    {
+                        _workbench.Remove(order.Toy);
+                        totalReward += order.Reward;
+                        delivered.Add(order);
+                    }
+                }
+                foreach (Order order in delivered)
+                {
+                    _orders.Remove(order);
+                    AddRandomOrder();
+                }
+                Score += totalReward;
+                HoursLeft -= 1;
+                return totalReward;
+
+
+            }
+        }
+
+        public void Reset()
+        {
+            Wood = 0;
+            Paint = 0;
+            HoursLeft = 20;
+            Score = 0;
+            _workbench.Clear();
+            _orders.Clear();
+            AddRandomOrder();
+            AddRandomOrder();
+            AddRandomOrder();
         }
     }
 }

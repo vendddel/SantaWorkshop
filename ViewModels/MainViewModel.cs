@@ -1,6 +1,8 @@
-using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.Input;
 using SantaWorkshop.Models;
+using System.Collections.ObjectModel;
+using System.Security.Policy;
+using System.Windows.Interop;
 
 namespace SantaWorkshop.ViewModels
 {
@@ -74,6 +76,9 @@ namespace SantaWorkshop.ViewModels
             BuildDollCommand = new RelayCommand(() => BuildToy(ToyType.Doll));
             BuildRobotCommand = new RelayCommand(() => BuildToy(ToyType.Robot));
 
+            LoadSleighCommand = new RelayCommand(LoadSleigh);
+
+            NewGameCommand = new RelayCommand(NewGame);
 
             StatusText = "Welcome to Santa's workshop!";
             Refresh();
@@ -150,6 +155,37 @@ namespace SantaWorkshop.ViewModels
             {
                 StatusText = "Not enough materials or hours left.";
             }
+            Refresh();
+        }
+        
+        
+        public RelayCommand LoadSleighCommand { get; }
+        private void LoadSleigh()
+        {
+            if (_workshop.HoursLeft == 0)
+            {
+                StatusText = "The day is over, no hours left.";
+            }
+            else
+            {
+                int reward = _workshop.LoadSleigh();
+                if (reward == 0)
+                {
+                    StatusText = "None of the orders can be filled from the workbench.";
+                }
+                else
+                {
+                    StatusText = "Delivered: +" + reward + " points.";
+                }
+            }
+            Refresh();
+        }
+
+        public RelayCommand NewGameCommand { get; }
+        private void NewGame()
+        {
+            _workshop.Reset();
+            StatusText = "New game started.";
             Refresh();
         }
     }
